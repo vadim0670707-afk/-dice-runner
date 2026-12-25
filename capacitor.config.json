@@ -1,14 +1,6 @@
 {
-  "appId": "com.author.dicerunner",
-  "appName": "Dice Runner",
+  "appId": "com.vadim.dicerunner",
+  "appName": "Кубик - Нарды",
   "webDir": "www",
-  "bundledWebRuntime": false,
-  "server": {
-    "androidScheme": "https"
-  },
-  "plugins": {
-    "SplashScreen": {
-      "launchShowDuration": 1000
-    }
-  }
+  "bundledWebRuntime": false
 }
