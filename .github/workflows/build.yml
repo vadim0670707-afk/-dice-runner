@@ -32,12 +32,10 @@ jobs:
 
       - name: Generate Android App Icons
         run: |
-          if [ -f "Без символов.jpeg" ]; then
-            mkdir -p assets
-            npm install sharp @capacitor/assets --no-save
-            node -e "require('sharp')('Без символов.jpeg').resize(1024, 1024).png().toFile('assets/icon.png').then(() => console.log('PNG ready'))"
-            npx capacitor-assets generate --android
-          fi
+          mkdir -p assets
+          convert "Без символов.jpeg" -resize 1024x1024! assets/icon.png
+          npm install @capacitor/assets --no-save
+          npx capacitor-assets generate --android
 
       - name: Add Microphone permission to AndroidManifest
         run: |
