@@ -1,0 +1,21 @@
+name: Create Keystore Once
+
+on:
+  workflow_dispatch:
+
+jobs:
+  make-key:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate Keystore and Base64
+        run: |
+          keytool -genkeypair -v -keystore release.keystore -alias dicerunner -keyalg RSA -keysize 2048 -validity 10000 -storepass Vadim2026! -keypass Vadim2026! -dname "CN=Vadim, OU=Dev, O=KubikNardy, L=Almaty, S=Almaty, C=KZ"
+          base64 -w 0 release.keystore > keystore_base64.txt
+
+      - name: Upload Keystore Package
+        uses: actions/upload-artifact@v4
+        with:
+          name: MY-SECRET-KEY-SAVE-IT
+          path: |
+            release.keystore
+            keystore_base64.txt
