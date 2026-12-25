@@ -6,78 +6,74 @@
 <title>Кубик - Нарды</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at top,#0e1b2a,#050b12);color:#f8fafc;min-height:100vh;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:stretch}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at top,#0e1b2a,#050b12);color:#f8fafc;min-height:100vh;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:stretch}
 
-/* Рамка Версаче (меандр) вокруг всего экрана */
-.versace-frame{width:100%;max-width:460px;min-height:100%;border:10px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23071019'/%3E%3Cpath d='M2 2h28v28H8V10h16v14H14v-8h6v4h-2' fill='none' stroke='%23d4af37' stroke-width='2.6'/%3E%3C/svg%3E") 10 repeat;border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:0 0 24px rgba(57,255,20,0.22),inset 0 0 20px rgba(212,175,55,0.18)}
+/* Рамка Версаче вокруг экрана */
+.versace-frame{width:100%;max-width:460px;min-height:100%;border:10px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23071019'/%3E%3Cpath d='M2 2h28v28H8V10h16v14H14v-8h6v4h-2' fill='none' stroke='%23d4af37' stroke-width='2.6'/%3E%3C/svg%3E") 10 repeat;border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:0 0 24px rgba(57,255,20,0.2),inset 0 0 20px rgba(212,175,55,0.18)}
 
 .top-bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-h1{font-size:1.35rem;font-weight:900;letter-spacing:1.5px;color:#e5c158;text-shadow:0 0 10px rgba(57,255,20,0.55)}
+h1{font-size:1.15rem;font-weight:900;letter-spacing:1.2px;color:#e5c158;text-shadow:0 0 10px rgba(57,255,20,0.5)}
 
-/* Маленькая кнопка-глаз для звука/голоса */
-.eye-btn{width:44px;height:36px;border-radius:50%;background:#132235;border:2px solid #475569;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;position:relative;flex-shrink:0}
-.eye-btn svg{width:24px;height:24px;stroke:#94a3b8;fill:none;stroke-width:2}
+.eye-btn{width:42px;height:34px;border-radius:50%;background:#132235;border:2px solid #475569;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.eye-btn svg{width:22px;height:22px;stroke:#94a3b8;fill:none;stroke-width:2}
 .eye-btn.active{border-color:#39ff14;background:#0b2918;box-shadow:0 0 14px rgba(57,255,20,0.7)}
 .eye-btn.active svg{stroke:#39ff14}
-.eye-slash{display:block}
 .eye-btn.active .eye-slash{display:none}
 
-/* Большие слова и фразы сверху */
-.top-announce{width:100%;min-height:84px;background:rgba(13,25,40,0.85);border:1px solid rgba(212,175,55,0.35);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin-bottom:8px}
-.result-text{font-size:1.25rem;font-weight:900;color:#ffffff;letter-spacing:.5px}
-.phrase-badge{margin-top:4px;font-size:1.35rem;font-weight:900;color:#facc15;text-shadow:0 2px 10px rgba(250,204,21,0.45);opacity:0;transform:scale(.9);transition:opacity .2s,transform .2s;line-height:1.2}
-.phrase-badge.show{opacity:1;transform:scale(1)}
-.phrase-badge.kush-badge{color:#39ff14;font-size:1.45rem;text-shadow:0 0 14px rgba(57,255,20,0.8)}
-.heard-hint{font-size:.7rem;color:#64748b;margin-top:2px}
+/* Верхний крупный блок слов */
+.top-announce{width:100%;min-height:118px;background:rgba(13,25,40,0.92);border:2px solid rgba(212,175,55,0.45);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin-bottom:8px}
+.phrase-big{font-size:1.85rem;font-weight:900;color:#facc15;text-shadow:0 2px 12px rgba(250,204,21,0.5);line-height:1.15;word-break:break-word}
+.phrase-big.kush-word{font-size:2.2rem;color:#39ff14;text-shadow:0 0 18px rgba(57,255,20,0.85)}
+.result-sub{margin-top:6px;font-size:1rem;font-weight:800;color:#e2e8f0}
+.heard-hint{font-size:.68rem;color:#64748b;margin-top:4px}
 
 /* Вкладки */
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-bottom:8px}
-.tab-btn{background:#122032;color:#94a3b8;border:1px solid #2b3d54;border-radius:10px;padding:9px 6px;font-size:.88rem;font-weight:800;cursor:pointer}
-.tab-btn.active{background:#1b314b;color:#facc15;border-color:#d4af37;box-shadow:0 0 10px rgba(212,175,55,0.3)}
+.tab-btn{background:#122032;color:#94a3b8;border:1px solid #2b3d54;border-radius:10px;padding:8px 6px;font-size:.86rem;font-weight:800;cursor:pointer}
+.tab-btn.active{background:#1b314b;color:#facc15;border-color:#d4af37}
 
-.tab-panel{display:none;width:100%;flex-direction:column;align-items:center}
+.tab-panel{display:none;width:100%;flex-direction:column;align-items:center;justify-content:center;flex:1}
 .tab-panel.active{display:flex}
+
+/* Ряды во время бега */
+.running-area{width:100%;display:flex;flex-direction:column;align-items:center}
+.running-area.hidden{display:none}
 .row-label{font-size:.72rem;font-weight:800;color:#d4af37;letter-spacing:1.2px;text-transform:uppercase;margin:4px 0}
-.board-row{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;width:100%;margin-bottom:6px}
+.board-row{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;width:100%;margin-bottom:8px}
 .board-row .cube{border-radius:10px;border-width:2px}
 .board-row .dots{width:70%;height:70%;gap:2px}
-.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:340px;margin:6px 0}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:320px;margin:4px 0}
 
-/* Кубики и бегающая звёздочка как на иконке */
-.cube{position:relative;aspect-ratio:1/1;background:linear-gradient(145deg,#1d2d42,#0f1926);border:2.5px solid #3c4f69;border-radius:16px;display:flex;align-items:center;justify-content:center;transition:transform .1s,border-color .1s,box-shadow .1s;overflow:hidden}
-.cube.active{border-color:#39ff14;background:#0e2a1e;transform:scale(1.06);box-shadow:0 0 18px rgba(57,255,20,0.75)}
-.cube.winner{border-color:#facc15;background:#3a2d08;transform:scale(1.08);box-shadow:0 0 22px rgba(250,204,21,0.85)}
-.cube.kush{border-color:#39ff14;background:#09361d;transform:scale(1.08);box-shadow:0 0 24px rgba(57,255,20,0.95)}
+/* Два больших итоговых куба после СТОП */
+.final-cubes{display:none;width:100%;gap:14px;align-items:center;justify-content:center;padding:6px 0}
+.final-cubes.visible{display:grid;grid-template-columns:1fr 1fr}
+.final-cubes.single-mode.visible{grid-template-columns:minmax(0,180px)}
+.big-cube{aspect-ratio:1/1;width:100%;background:linear-gradient(145deg,#22344d,#101a28);border:4px solid #facc15;border-radius:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(250,204,21,0.45);animation:popIn .22s ease-out}
+.big-cube.kush-cube{border-color:#39ff14;background:linear-gradient(145deg,#0f3d22,#071f11);box-shadow:0 0 30px rgba(57,255,20,0.85)}
+.big-cube .dots{width:68%;height:68%;gap:6px}
+.big-cube .dot.filled{background:#fde047;box-shadow:0 2px 6px rgba(0,0,0,0.5)}
+.big-cube.kush-cube .dot.filled{background:#39ff14}
+@keyframes popIn{0%{transform:scale(.75);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* Маленькие кубики и бегающие чёрные рисунки одной линией */
+.cube{position:relative;aspect-ratio:1/1;background:linear-gradient(145deg,#1d2d42,#0f1926);border:2.5px solid #3c4f69;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cube.active{border-color:#facc15;transform:scale(1.07);box-shadow:0 0 18px rgba(250,204,21,0.85)}
 .dots{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:64%;height:64%;gap:3px;z-index:1}
 .dot{width:100%;height:100%;border-radius:50%;background:transparent}
 .dot.filled{background:#f1f5f9}
-.cube.winner .dot.filled{background:#fde047}
-.cube.kush .dot.filled{background:#39ff14}
 
-.run-star{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:3;background:rgba(5,11,18,0.55);animation:spinStar .35s linear infinite}
-.cube.active .run-star{display:flex}
-.run-star svg{width:76%;height:76%;filter:drop-shadow(0 0 6px #39ff14)}
-@keyframes spinStar{0%{transform:scale(.85) rotate(-12deg)}50%{transform:scale(1.08) rotate(12deg)}100%{transform:scale(.85) rotate(-12deg)}}
+/* Светло-золотая плашка с чёрным рисунком одной линией */
+.run-art{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:3;background:linear-gradient(145deg,#fef08a,#eab308);padding:10%}
+.cube.active .run-art{display:flex}
+.run-art svg{width:100%;height:100%;stroke:#090d16;fill:none;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
 
-/* Кнопка-спичечный коробок (Старт / Стоп) */
-.matchbox-wrap{width:100%;display:flex;justify-content:center;margin:10px 0 6px}
-.matchbox-btn{position:relative;width:230px;height:78px;border:none;background:transparent;cursor:pointer;padding:0;transition:transform .1s}
-.matchbox-btn:active{transform:scale(.96)}
-/* Выдвижной лоток со спичками */
-.matchbox-tray{position:absolute;top:5px;right:4px;width:96%;height:68px;background:linear-gradient(180deg,#e8c68e,#c99e5b);border:2px solid #8c6229;border-radius:6px;box-shadow:inset 0 0 6px rgba(0,0,0,0.35)}
-/* Головки спичек, выглядывающие сбоку */
-.matchbox-tray::after{content:"";position:absolute;right:5px;top:8px;bottom:8px;width:8px;background:repeating-linear-gradient(180deg,#b91c1c 0px,#b91c1c 7px,transparent 7px,transparent 11px);border-radius:3px}
-/* Внешний чехол коробка */
-.matchbox-sleeve{position:absolute;top:0;left:0;width:88%;height:78px;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #d4af37;box-shadow:0 8px 18px rgba(0,0,0,0.6),inset 0 2px 4px rgba(255,255,255,0.25);transition:background .2s,border-color .2s}
-/* Зелёный коробок — СТАРТ */
-.matchbox-btn.mode-start .matchbox-sleeve{background:linear-gradient(135deg,#15803d,#064e3b);border-color:#39ff14}
-/* Красный коробок — СТОП */
-.matchbox-btn.mode-stop .matchbox-sleeve{background:linear-gradient(135deg,#dc2626,#7f1d1d);border-color:#fca5a5}
-/* Боковой чиркаш коробка снизу */
-.matchbox-striker{position:absolute;bottom:0;left:0;width:88%;height:11px;background:repeating-linear-gradient(90deg,#3b1d14 0px,#3b1d14 4px,#5c2d1e 4px,#5c2d1e 8px);border-bottom-left-radius:6px;border-bottom-right-radius:6px;border-top:1px solid rgba(255,255,255,0.2)}
-.matchbox-label{font-size:1.45rem;font-weight:900;letter-spacing:2px;color:#ffffff;text-shadow:0 2px 6px rgba(0,0,0,0.75);margin-bottom:6px}
+/* Одна большая однотонная кнопка */
+.big-action-btn{width:100%;height:112px;border:none;border-radius:22px;font-size:2.1rem;font-weight:900;letter-spacing:2px;color:#ffffff;cursor:pointer;margin:10px 0 8px;transition:transform .1s,background-color .15s;box-shadow:0 8px 24px rgba(0,0,0,0.5)}
+.big-action-btn:active{transform:scale(.97)}
+.big-action-btn.mode-start{background:#f97316}
+.big-action-btn.mode-stop{background:#dc2626}
 
-footer{font-size:.7rem;color:#94a3b8;text-align:center;line-height:1.35}
+footer{font-size:.68rem;color:#94a3b8;text-align:center;line-height:1.3}
 footer strong{color:#e5c158}
 </style>
 </head>
@@ -94,11 +90,11 @@ footer strong{color:#e5c158}
     </button>
   </div>
 
-  <!-- Большие слова и фразы сверху -->
+  <!-- Крупный блок слов сверху -->
   <div class="top-announce">
-    <div class="result-text" id="resultText">Нажмите коробок или скажите «Старт»</div>
-    <div class="phrase-badge" id="phraseBadge"></div>
-    <div class="heard-hint" id="heardHint">Глаз выключен (нажмите 👁 для слов «Старт» / «Стоп»)</div>
+    <div class="phrase-big" id="phraseBig">ЖМИ СТАРТ!</div>
+    <div class="result-sub" id="resultSub">Или нажми 👁 и скажи «Старт»</div>
+    <div class="heard-hint" id="heardHint">Глаз выключен</div>
   </div>
 
   <div class="tabs">
@@ -106,27 +102,27 @@ footer strong{color:#e5c158}
     <button class="tab-btn" data-tab="single">🎲 Просто кубик</button>
   </div>
 
+  <!-- Вкладка 1: Нарды -->
   <div class="tab-panel active" id="panelNardy">
-    <div class="row-label">Ряд 1</div>
-    <div class="board-row" id="nardyRow1"></div>
-    <div class="row-label">Ряд 2</div>
-    <div class="board-row" id="nardyRow2"></div>
+    <div class="running-area" id="nardyRunArea">
+      <div class="row-label">Ряд 1</div>
+      <div class="board-row" id="nardyRow1"></div>
+      <div class="row-label">Ряд 2</div>
+      <div class="board-row" id="nardyRow2"></div>
+    </div>
+    <div class="final-cubes" id="nardyFinalCubes"></div>
   </div>
 
+  <!-- Вкладка 2: Просто кубик -->
   <div class="tab-panel" id="panelSingle">
-    <div class="board" id="boardSingle"></div>
+    <div class="running-area" id="singleRunArea">
+      <div class="board" id="boardSingle"></div>
+    </div>
+    <div class="final-cubes single-mode" id="singleFinalCube"></div>
   </div>
 
-  <!-- Одна большая кнопка-спичечный коробок -->
-  <div class="matchbox-wrap">
-    <button class="matchbox-btn mode-start" id="matchboxBtn">
-      <div class="matchbox-tray"></div>
-      <div class="matchbox-sleeve">
-        <span class="matchbox-label" id="matchboxLabel">▶ СТАРТ</span>
-      </div>
-      <div class="matchbox-striker"></div>
-    </button>
-  </div>
+  <!-- Одна большая кнопка СТАРТ (оранжевая) / СТОП (красная) -->
+  <button class="big-action-btn mode-start" id="mainBtn">▶ СТАРТ</button>
 
   <footer>
     <div>Разработчик: <strong>Вадим</strong> | Telegram: <strong>@MCVAD1MX</strong></div>
@@ -134,38 +130,63 @@ footer strong{color:#e5c158}
 </div>
 <script>
 const patterns={1:"4",2:"0,8",3:"0,4,8",4:"0,2,6,8",5:"0,2,4,6,8",6:"0,2,3,5,6,8"};
-const KUSH_PHRASE="🔥 Родной, куш поймал!";
-const REGULAR_PHRASES=["От души, Брат","Ещё повезёт, Браток","Кое-что интересное здесь","Считается, Брат","Нормально поймал","Хорошо идёшь, Брат","Дай джазу","Сегодня ты представляешься, Братец","Топи, топи","Мужик","Бродяга","Джигит","Батыр","Боец"];
-const STAR_SVG='<svg viewBox="0 0 100 100"><polygon points="50,5 63,36 96,38 71,60 79,92 50,74 21,92 29,60 4,38 37,36" fill="#1b2430" stroke="#39ff14" stroke-width="5"/></svg>';
+const KUSH_PHRASE="КУШ! Родной, куш поймал!";
+const REGULAR_PHRASES=["От души, Брат!","Ещё повезёт, Браток!","Кое-что интересное здесь!","Считается, Брат!","Нормально поймал!","Хорошо идёшь, Брат!","Дай джазу!","Сегодня ты представляешься, Братец!","Топи, топи!","Мужик!","Бродяга!","Джигит!","Батыр!","Боец!"];
 
-const resultText=document.getElementById('resultText'),phraseBadge=document.getElementById('phraseBadge'),heardHint=document.getElementById('heardHint'),btnEye=document.getElementById('btnEye'),matchboxBtn=document.getElementById('matchboxBtn'),matchboxLabel=document.getElementById('matchboxLabel');
+// Рисунки чёрным цветом одной линией: Кошка, Тигр, Слон, Акула, Орёл и Цу-е-фа (Камень, Ножницы, Бумага)
+const LINE_ARTS=[
+// 1. Кошка одной линией
+'<svg viewBox="0 0 100 100"><path d="M22 46 L25 18 L42 34 Q50 32 58 34 L75 18 L78 46 Q84 68 50 82 Q16 68 22 46 M38 52 L42 52 M58 52 L62 52 M47 62 L50 66 L53 62 M14 58 L32 60 M68 60 L86 58"/></svg>',
+// 2. Тигр одной линией
+'<svg viewBox="0 0 100 100"><path d="M20 34 Q16 18 30 22 L40 28 Q50 26 60 28 L70 22 Q84 18 80 34 Q88 55 72 76 L50 86 L28 76 Q12 55 20 34 M50 28 L50 40 M36 32 L40 42 M64 32 L60 42 M24 52 L34 54 M76 52 L66 54 M44 64 L50 70 L56 64"/></svg>',
+// 3. Слон одной линией
+'<svg viewBox="0 0 100 100"><path d="M36 68 L36 84 L48 84 L48 68 Q62 72 72 62 Q82 48 70 30 Q54 16 32 26 Q16 36 18 58 Q20 76 30 76 Q36 76 34 66 Q30 58 26 62 M44 36 Q56 36 56 50 Q56 60 46 60"/></svg>',
+// 4. Акула одной линией
+'<svg viewBox="0 0 100 100"><path d="M12 58 L24 46 L14 34 L34 46 Q52 40 56 22 Q64 38 66 44 Q84 48 90 56 Q72 64 56 64 L48 76 L44 64 Q26 64 12 58 M72 52 L74 52"/></svg>',
+// 5. Орёл одной линией
+'<svg viewBox="0 0 100 100"><path d="M18 74 Q24 44 44 30 Q62 18 78 32 Q88 40 84 52 Q76 44 68 48 Q64 62 46 64 Q36 72 28 82 M60 36 L63 36 M22 58 Q38 48 54 52"/></svg>',
+// 6. Цу-е-фа: Ножницы (два пальца V)
+'<svg viewBox="0 0 100 100"><path d="M34 84 L34 54 L26 20 Q32 16 36 22 L46 50 L58 20 Q64 16 68 22 L56 54 Q72 54 70 68 Q68 84 48 84 Z"/></svg>',
+// 7. Цу-е-фа: Камень (кулак)
+'<svg viewBox="0 0 100 100"><path d="M32 82 L30 52 Q28 38 40 38 L64 38 Q74 38 74 52 L72 72 Q70 82 52 82 Z M42 38 L42 54 M52 38 L52 54 M62 38 L62 54 M30 56 L56 56"/></svg>',
+// 8. Цу-е-фа: Бумага (ладонь)
+'<svg viewBox="0 0 100 100"><path d="M34 84 L26 52 Q24 46 30 46 L36 56 L36 24 Q40 20 44 24 L44 50 L48 18 Q52 14 56 18 L56 50 L60 22 Q64 18 68 22 L66 54 L72 34 Q76 32 78 38 L70 72 Q66 84 48 84 Z"/></svg>'
+];
 
-function buildDiceSet(id){const c=document.getElementById(id),l=[];for(let i=1;i<=6;i++){const b=document.createElement('div');b.className='cube';const dc=document.createElement('div');dc.className='dots';const ad=patterns[i].split(',').map(Number);for(let d=0;d<9;d++){const dt=document.createElement('div');dt.className='dot'+(ad.includes(d)?' filled':'');dc.appendChild(dt);}const st=document.createElement('div');st.className='run-star';st.innerHTML=STAR_SVG;b.appendChild(dc);b.appendChild(st);c.appendChild(b);l.push(b);}return l;}
+const phraseBig=document.getElementById('phraseBig'),resultSub=document.getElementById('resultSub'),heardHint=document.getElementById('heardHint'),btnEye=document.getElementById('btnEye'),mainBtn=document.getElementById('mainBtn');
+const nardyRunArea=document.getElementById('nardyRunArea'),nardyFinalCubes=document.getElementById('nardyFinalCubes'),singleRunArea=document.getElementById('singleRunArea'),singleFinalCube=document.getElementById('singleFinalCube');
+
+function createDotsHTML(val){const ad=patterns[val].split(',').map(Number);let h='<div class="dots">';for(let d=0;d<9;d++){h+='<div class="dot'+(ad.includes(d)?' filled':'')+'"></div>';}return h+'</div>';}
+
+function buildDiceSet(id){const c=document.getElementById(id),l=[];for(let i=1;i<=6;i++){const b=document.createElement('div');b.className='cube';b.innerHTML=createDotsHTML(i)+'<div class="run-art"></div>';c.appendChild(b);l.push(b);}return l;}
 
 const cubesSingle=buildDiceSet('boardSingle'),cubesRow1=buildDiceSet('nardyRow1'),cubesRow2=buildDiceSet('nardyRow2');
 let currentTab='nardy',isRunning=false,intervalId=null,idxSingle=-1,idxR1=-1,idxR2=-1,audioCtx=null;
 
-function showPhrase(t,k=false){phraseBadge.classList.remove('show','kush-badge');void phraseBadge.offsetWidth;phraseBadge.textContent=t;if(k)phraseBadge.classList.add('kush-badge');phraseBadge.classList.add('show');}
-function hidePhrase(){phraseBadge.classList.remove('show','kush-badge');phraseBadge.textContent='';}
 function getRandomPhrase(){return REGULAR_PHRASES[Math.floor(Math.random()*REGULAR_PHRASES.length)];}
+function getRandomArt(){return LINE_ARTS[Math.floor(Math.random()*LINE_ARTS.length)];}
 
 function playBeep(f,d=0.05){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(f,audioCtx.currentTime);g.gain.setValueAtTime(0.06,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d);}catch(e){}}
 
-function updateMatchboxUI(){if(isRunning){matchboxBtn.classList.remove('mode-start');matchboxBtn.classList.add('mode-stop');matchboxLabel.textContent='⏹ СТОП';}else{matchboxBtn.classList.remove('mode-stop');matchboxBtn.classList.add('mode-start');matchboxLabel.textContent='▶ СТАРТ';}}
+function updateBtnUI(){if(isRunning){mainBtn.classList.remove('mode-start');mainBtn.classList.add('mode-stop');mainBtn.textContent='⏹ СТОП';}else{mainBtn.classList.remove('mode-stop');mainBtn.classList.add('mode-start');mainBtn.textContent='▶ СТАРТ';}}
 
-document.querySelectorAll('.tab-btn').forEach(btn=>{btn.addEventListener('click',()=>{if(isRunning){isRunning=false;clearInterval(intervalId);updateMatchboxUI();}document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));btn.classList.add('active');currentTab=btn.dataset.tab;document.getElementById(currentTab==='nardy'?'panelNardy':'panelSingle').classList.add('active');hidePhrase();resultText.textContent='Нажмите коробок или скажите «Старт»';});});
+function resetToRunningView(){nardyFinalCubes.classList.remove('visible');nardyFinalCubes.innerHTML='';nardyRunArea.classList.remove('hidden');singleFinalCube.classList.remove('visible');singleFinalCube.innerHTML='';singleRunArea.classList.remove('hidden');phraseBig.classList.remove('kush-word');}
 
-function tickAnimation(){if(currentTab==='nardy'){cubesRow1.forEach(c=>c.classList.remove('active','winner','kush'));cubesRow2.forEach(c=>c.classList.remove('active','winner','kush'));idxR1=Math.floor(Math.random()*6);idxR2=Math.floor(Math.random()*6);cubesRow1[idxR1].classList.add('active');cubesRow2[idxR2].classList.add('active');playBeep(340+((idxR1+idxR2)%6)*55,0.04);}else{cubesSingle.forEach(c=>c.classList.remove('active','winner','kush'));let n;do{n=Math.floor(Math.random()*6);}while(n===idxSingle);idxSingle=n;cubesSingle[idxSingle].classList.add('active');playBeep(340+idxSingle*55,0.04);}}
+document.querySelectorAll('.tab-btn').forEach(btn=>{btn.addEventListener('click',()=>{if(isRunning){isRunning=false;clearInterval(intervalId);updateBtnUI();}document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));btn.classList.add('active');currentTab=btn.dataset.tab;document.getElementById(currentTab==='nardy'?'panelNardy':'panelSingle').classList.add('active');resetToRunningView();phraseBig.textContent='ЖМИ СТАРТ!';resultSub.textContent='Или скажи «Старт»';});});
 
-function startGame(){if(isRunning)return;isRunning=true;updateMatchboxUI();hidePhrase();resultText.textContent='Звёзды бегут! Жмите СТОП';tickAnimation();intervalId=setInterval(tickAnimation,115);}
+function activateWithArt(cubeEl){cubeEl.classList.add('active');cubeEl.querySelector('.run-art').innerHTML=getRandomArt();}
 
-function stopGame(){if(!isRunning)return;isRunning=false;clearInterval(intervalId);updateMatchboxUI();if(currentTab==='nardy'){cubesRow1.forEach(c=>c.classList.remove('active','winner','kush'));cubesRow2.forEach(c=>c.classList.remove('active','winner','kush'));idxR1=Math.floor(Math.random()*6);idxR2=Math.floor(Math.random()*6);const v1=idxR1+1,v2=idxR2+1,k=v1===v2;cubesRow1[idxR1].classList.add(k?'kush':'winner');cubesRow2[idxR2].classList.add(k?'kush':'winner');if(k){playBeep(920,0.25);resultText.textContent='КУШ! Выпало '+v1+' и '+v2+'!';showPhrase(KUSH_PHRASE,true);}else{playBeep(780,0.18);resultText.textContent='Выпало: '+v1+' и '+v2+' (сумма '+(v1+v2)+')';showPhrase(getRandomPhrase(),false);}}else{cubesSingle.forEach(c=>c.classList.remove('active','winner','kush'));if(idxSingle>=0){cubesSingle[idxSingle].classList.add('winner');playBeep(780,0.18);resultText.textContent='Выпал кубик: '+(idxSingle+1)+'!';showPhrase(getRandomPhrase(),false);}}}
+function tickAnimation(){if(currentTab==='nardy'){cubesRow1.forEach(c=>c.classList.remove('active'));cubesRow2.forEach(c=>c.classList.remove('active'));idxR1=Math.floor(Math.random()*6);idxR2=Math.floor(Math.random()*6);activateWithArt(cubesRow1[idxR1]);activateWithArt(cubesRow2[idxR2]);playBeep(340+((idxR1+idxR2)%6)*55,0.04);}else{cubesSingle.forEach(c=>c.classList.remove('active'));let n;do{n=Math.floor(Math.random()*6);}while(n===idxSingle);idxSingle=n;activateWithArt(cubesSingle[idxSingle]);playBeep(340+idxSingle*55,0.04);}}
 
-matchboxBtn.addEventListener('click',()=>{if(!isRunning)startGame();else stopGame();});
+function startGame(){if(isRunning)return;isRunning=true;updateBtnUI();resetToRunningView();phraseBig.textContent='ИДЁТ РОЗЫГРЫШ...';resultSub.textContent='Нажми СТОП или скажи «Стоп»';tickAnimation();intervalId=setInterval(tickAnimation,130);}
+
+function stopGame(){if(!isRunning)return;isRunning=false;clearInterval(intervalId);updateBtnUI();if(currentTab==='nardy'){idxR1=Math.floor(Math.random()*6);idxR2=Math.floor(Math.random()*6);const v1=idxR1+1,v2=idxR2+1,k=v1===v2;nardyRunArea.classList.add('hidden');nardyFinalCubes.innerHTML='<div class="big-cube'+(k?' kush-cube':'')+'">'+createDotsHTML(v1)+'</div><div class="big-cube'+(k?' kush-cube':'')+'">'+createDotsHTML(v2)+'</div>';nardyFinalCubes.classList.add('visible');if(k){playBeep(920,0.28);phraseBig.classList.add('kush-word');phraseBig.textContent=KUSH_PHRASE;resultSub.textContent='Дубль: '+v1+' и '+v2;}else{playBeep(780,0.18);phraseBig.classList.remove('kush-word');phraseBig.textContent=getRandomPhrase();resultSub.textContent='Выпало: '+v1+' и '+v2+' (сумма '+(v1+v2)+')';}}else{const v=(idxSingle>=0?idxSingle:Math.floor(Math.random()*6))+1;singleRunArea.classList.add('hidden');singleFinalCube.innerHTML='<div class="big-cube">'+createDotsHTML(v)+'</div>';singleFinalCube.classList.add('visible');playBeep(780,0.18);phraseBig.classList.remove('kush-word');phraseBig.textContent=getRandomPhrase();resultSub.textContent='Выпало число: '+v;}}
+
+mainBtn.addEventListener('click',()=>{if(!isRunning)startGame();else stopGame();});
 
 const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
 let recognition=null,voiceActive=false;
-btnEye.addEventListener('click',()=>{if(!SpeechRec){heardHint.textContent='Голосовое управление не поддерживается на этом устройстве';return;}if(voiceActive){voiceActive=false;if(recognition)recognition.stop();btnEye.classList.remove('active');heardHint.textContent='Глаз выключен (нажмите 👁 для слов «Старт» / «Стоп»)';return;}if(!recognition){recognition=new SpeechRec();recognition.lang='ru-RU';recognition.continuous=true;recognition.interimResults=true;recognition.onresult=(e)=>{const last=e.results[e.results.length-1];const txt=last[0].transcript.toLowerCase().trim();if(txt.includes('старт')){heardHint.textContent='Команда: СТАРТ';startGame();}else if(txt.includes('стоп')){heardHint.textContent='Команда: СТОП';stopGame();}};recognition.onend=()=>{if(voiceActive){try{recognition.start();}catch(e){}}};recognition.onerror=()=>{if(voiceActive){setTimeout(()=>{try{recognition.start();}catch(e){}},400);}};}voiceActive=true;try{recognition.start();btnEye.classList.add('active');heardHint.textContent='👁 Слушаю строго слова «Старт» и «Стоп»';}catch(e){}});
+btnEye.addEventListener('click',()=>{if(!SpeechRec){heardHint.textContent='Голос не поддерживается';return;}if(voiceActive){voiceActive=false;if(recognition)recognition.stop();btnEye.classList.remove('active');heardHint.textContent='Глаз выключен';return;}if(!recognition){recognition=new SpeechRec();recognition.lang='ru-RU';recognition.continuous=true;recognition.interimResults=true;recognition.onresult=(e)=>{const last=e.results[e.results.length-1];const txt=last[0].transcript.toLowerCase().trim();if(txt.includes('старт')){heardHint.textContent='Команда: СТАРТ';startGame();}else if(txt.includes('стоп')){heardHint.textContent='Команда: СТОП';stopGame();}};recognition.onend=()=>{if(voiceActive){try{recognition.start();}catch(e){}}};recognition.onerror=()=>{if(voiceActive){setTimeout(()=>{try{recognition.start();}catch(e){}},400);}};}voiceActive=true;try{recognition.start();btnEye.classList.add('active');heardHint.textContent='👁 Слушаю слова «Старт» и «Стоп»';}catch(e){}});
 </script>
 </body>
 </html>
