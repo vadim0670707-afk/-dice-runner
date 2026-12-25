@@ -3,48 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Dice Runner</title>
+<title>Кубик - Нарды</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at top,#1e293b,#0f172a);color:#f8fafc;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at top,#1e293b,#0f172a);color:#f8fafc;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom))}
 header{text-align:center;width:100%;max-width:480px}
-h1{font-size:1.7rem;font-weight:800;background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
-.status-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(30,41,59,.85);border:1px solid rgba(148,163,184,.2);padding:6px 14px;border-radius:999px;font-size:.85rem;color:#cbd5e1}
+h1{font-size:1.55rem;font-weight:800;background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;letter-spacing:1px}
+.status-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(30,41,59,.85);border:1px solid rgba(148,163,184,.2);padding:5px 14px;border-radius:999px;font-size:.82rem;color:#cbd5e1}
 .mic-dot{width:10px;height:10px;border-radius:50%;background:#64748b;transition:all .2s}
 .mic-dot.listening{background:#22c55e;box-shadow:0 0 10px #22c55e}
-.meter-wrap{width:100%;max-width:260px;height:6px;background:#1e293b;border-radius:99px;margin:10px auto 0;overflow:hidden;border:1px solid #334155}
+.meter-wrap{width:100%;max-width:260px;height:5px;background:#1e293b;border-radius:99px;margin:8px auto 0;overflow:hidden;border:1px solid #334155}
 .meter-bar{height:100%;width:0%;background:linear-gradient(90deg,#22c55e,#facc15,#f43f5e);transition:width .05s linear}
-.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:400px;margin:16px 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:420px;margin:12px 0 8px}
+.tab-btn{background:#1e293b;color:#94a3b8;border:1px solid #334155;border-radius:12px;padding:10px 8px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s}
+.tab-btn.active{background:#0f2942;color:#f8fafc;border-color:#38bdf8;box-shadow:0 0 14px rgba(56,189,248,.3)}
+.tab-panel{display:none;width:100%;max-width:440px;flex-direction:column;align-items:center}
+.tab-panel.active{display:flex}
+.row-label{font-size:.75rem;font-weight:700;color:#94a3b8;letter-spacing:1px;text-transform:uppercase;margin:6px 0 4px}
+.board-row{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%;margin-bottom:6px}
+.board-row .cube{border-radius:12px;border-width:2px}
+.board-row .dots{width:70%;height:70%;gap:2px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:400px;margin:10px 0}
 .cube{aspect-ratio:1/1;background:#1e293b;border:3px solid #334155;border-radius:20px;display:flex;align-items:center;justify-content:center;transition:transform .1s,border-color .1s,box-shadow .1s;box-shadow:0 8px 16px rgba(0,0,0,.3)}
-.cube.active{border-color:#38bdf8;background:#0f2942;transform:scale(1.06);box-shadow:0 0 24px rgba(56,189,248,.7),inset 0 0 12px rgba(56,189,248,.4)}
-.cube.winner{border-color:#facc15;background:#3f3108;transform:scale(1.1);box-shadow:0 0 30px rgba(250,204,21,.85),inset 0 0 16px rgba(250,204,21,.5)}
+.cube.active{border-color:#38bdf8;background:#0f2942;transform:scale(1.06);box-shadow:0 0 22px rgba(56,189,248,.7),inset 0 0 10px rgba(56,189,248,.4)}
+.cube.winner{border-color:#facc15;background:#3f3108;transform:scale(1.08);box-shadow:0 0 26px rgba(250,204,21,.85),inset 0 0 14px rgba(250,204,21,.5)}
+.cube.kush{border-color:#22c55e;background:#064e3b;transform:scale(1.08);box-shadow:0 0 26px rgba(34,197,94,.9),inset 0 0 14px rgba(34,197,94,.5)}
 .dots{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:64%;height:64%;gap:4px}
 .dot{width:100%;height:100%;border-radius:50%;background:transparent}
 .dot.filled{background:#f1f5f9;box-shadow:0 2px 4px rgba(0,0,0,.4)}
 .cube.winner .dot.filled{background:#fde047}
-.result-box{text-align:center;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.result-text{font-size:1.15rem;font-weight:700;color:#e2e8f0}
-.heard-text{font-size:.8rem;color:#94a3b8;margin-top:4px}
-.controls{width:100%;max-width:400px;display:flex;flex-direction:column;gap:10px}
+.cube.kush .dot.filled{background:#4ade80}
+.result-box{text-align:center;min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:8px 0}
+.result-text{font-size:1.1rem;font-weight:700;color:#e2e8f0}
+.phrase-badge{margin-top:8px;padding:6px 16px;border-radius:999px;font-size:.98rem;font-weight:800;color:#fde047;background:rgba(250,204,21,.14);border:1px solid rgba(250,204,21,.45);opacity:0;transform:translateY(6px) scale(.95);transition:opacity .22s ease,transform .22s ease;min-height:34px;display:inline-flex;align-items:center;justify-content:center}
+.phrase-badge.show{opacity:1;transform:translateY(0) scale(1)}
+.phrase-badge.kush-badge{color:#4ade80;background:rgba(34,197,94,.18);border-color:#22c55e;box-shadow:0 0 16px rgba(34,197,94,.35)}
+.heard-text{font-size:.76rem;color:#94a3b8;margin-top:4px}
+.controls{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 button{border:none;border-radius:14px;padding:14px 16px;font-size:1rem;font-weight:700;cursor:pointer}
 button:active{transform:scale(.97)}
 .btn-mic{background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;width:100%}
 .btn-start{background:#10b981;color:#064e3b}
 .btn-stop{background:#f43f5e;color:#fff}
-footer{font-size:.76rem;color:#94a3b8;text-align:center;margin-top:10px;line-height:1.45}
+footer{font-size:.75rem;color:#94a3b8;text-align:center;margin-top:10px;line-height:1.45}
 footer strong{color:#cbd5e1;font-weight:600}
 </style>
 </head>
 <body>
 <header>
-<h1>DICE RUNNER</h1>
+<h1>КУБИК - НАРДЫ</h1>
 <div class="status-badge"><span class="mic-dot" id="micDot"></span><span id="micStatus">Микрофон выключен</span></div>
 <div class="meter-wrap"><div class="meter-bar" id="meterBar"></div></div>
 </header>
-<div class="board" id="board"></div>
+<div class="tabs">
+<button class="tab-btn active" data-tab="nardy">🎲 Нарды (2 ряда)</button>
+<button class="tab-btn" data-tab="single">🎲 Просто кубик</button>
+</div>
+<div class="tab-panel active" id="panelNardy">
+<div class="row-label">Ряд 1</div>
+<div class="board-row" id="nardyRow1"></div>
+<div class="row-label">Ряд 2</div>
+<div class="board-row" id="nardyRow2"></div>
+</div>
+<div class="tab-panel" id="panelSingle">
+<div class="board" id="boardSingle"></div>
+</div>
 <div class="result-box">
 <div class="result-text" id="resultText">Щёлкните пальцами или нажмите СТАРТ</div>
+<div class="phrase-badge" id="phraseBadge"></div>
 <div class="heard-text" id="heardText">Реакция на щелчок, хлопок или громкое слово</div>
 </div>
 <div class="controls">
@@ -60,71 +87,23 @@ footer strong{color:#cbd5e1;font-weight:600}
 </footer>
 <script>
 const patterns={1:"4",2:"0,8",3:"0,4,8",4:"0,2,6,8",5:"0,2,4,6,8",6:"0,2,3,5,6,8"};
-const board=document.getElementById('board'),resultText=document.getElementById('resultText'),heardText=document.getElementById('heardText'),micStatus=document.getElementById('micStatus'),micDot=document.getElementById('micDot'),meterBar=document.getElementById('meterBar'),btnMic=document.getElementById('btnMic'),btnStart=document.getElementById('btnStart'),btnStop=document.getElementById('btnStop');
-const cubes=[];let isRunning=false,intervalId=null,currentIndex=-1,audioCtx=null;
-for(let i=1;i<=6;i++){
-const cube=document.createElement('div');cube.className='cube';
-const dotsContainer=document.createElement('div');dotsContainer.className='dots';
-const activeDots=patterns[i].split(',').map(Number);
-for(let d=0;d<9;d++){const dot=document.createElement('div');dot.className='dot'+(activeDots.includes(d)?' filled':'');dotsContainer.appendChild(dot);}
-cube.appendChild(dotsContainer);board.appendChild(cube);cubes.push(cube);
-}
-function playBeep(freq,duration=0.05){
-try{
-if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-if(audioCtx.state==='suspended')audioCtx.resume();
-const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
-osc.type='sine';osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
-gain.gain.setValueAtTime(0.06,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+duration);
-osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration);
-}catch(e){}
-}
-function highlightRandomCube(){
-cubes.forEach(c=>c.classList.remove('active','winner'));
-let nextIndex;do{nextIndex=Math.floor(Math.random()*6);}while(nextIndex===currentIndex);
-currentIndex=nextIndex;cubes[currentIndex].classList.add('active');playBeep(320+currentIndex*55,0.04);
-}
-function startGame(){
-if(isRunning)return;isRunning=true;resultText.textContent='Бежит! Щёлкните пальцами для СТОП';
-highlightRandomCube();intervalId=setInterval(highlightRandomCube,110);
-}
-function stopGame(){
-if(!isRunning)return;isRunning=false;clearInterval(intervalId);cubes.forEach(c=>c.classList.remove('active'));
-if(currentIndex>=0){cubes[currentIndex].classList.add('winner');playBeep(780,0.18);resultText.textContent='Выпал кубик: '+(currentIndex+1)+'!';}
-}
+const KUSH_PHRASE="🔥 Родной, куш поймал!";
+const REGULAR_PHRASES=["От души, Брат","Ещё повезёт, Браток","Кое-что интересное здесь","Считается, Брат","Нормально поймал","Хорошо идёшь, Брат","Дай джазу","Сегодня ты представляешься, Братец","Топи, топи","Мужик","Бродяга","Джигит","Батыр","Боец"];
+const resultText=document.getElementById('resultText'),phraseBadge=document.getElementById('phraseBadge'),heardText=document.getElementById('heardText'),micStatus=document.getElementById('micStatus'),micDot=document.getElementById('micDot'),meterBar=document.getElementById('meterBar'),btnMic=document.getElementById('btnMic'),btnStart=document.getElementById('btnStart'),btnStop=document.getElementById('btnStop');
+function buildDiceSet(id){const c=document.getElementById(id),l=[];for(let i=1;i<=6;i++){const b=document.createElement('div');b.className='cube';const dc=document.createElement('div');dc.className='dots';const ad=patterns[i].split(',').map(Number);for(let d=0;d<9;d++){const dt=document.createElement('div');dt.className='dot'+(ad.includes(d)?' filled':'');dc.appendChild(dt);}b.appendChild(dc);c.appendChild(b);l.push(b);}return l;}
+const cubesSingle=buildDiceSet('boardSingle'),cubesRow1=buildDiceSet('nardyRow1'),cubesRow2=buildDiceSet('nardyRow2');
+let currentTab='nardy',isRunning=false,intervalId=null,idxSingle=-1,idxR1=-1,idxR2=-1,audioCtx=null;
+function showPhrase(t,k=false){phraseBadge.classList.remove('show','kush-badge');void phraseBadge.offsetWidth;phraseBadge.textContent=t;if(k)phraseBadge.classList.add('kush-badge');phraseBadge.classList.add('show');}
+function hidePhrase(){phraseBadge.classList.remove('show','kush-badge');phraseBadge.textContent='';}
+function getRandomPhrase(){return REGULAR_PHRASES[Math.floor(Math.random()*REGULAR_PHRASES.length)];}
+function playBeep(f,d=0.05){try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(f,audioCtx.currentTime);g.gain.setValueAtTime(0.06,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d);}catch(e){}}
+document.querySelectorAll('.tab-btn').forEach(btn=>{btn.addEventListener('click',()=>{if(isRunning){isRunning=false;clearInterval(intervalId);}document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));btn.classList.add('active');currentTab=btn.dataset.tab;document.getElementById(currentTab==='nardy'?'panelNardy':'panelSingle').classList.add('active');hidePhrase();resultText.textContent='Щёлкните пальцами или нажмите СТАРТ';});});
+function tickAnimation(){if(currentTab==='nardy'){cubesRow1.forEach(c=>c.classList.remove('active','winner','kush'));cubesRow2.forEach(c=>c.classList.remove('active','winner','kush'));idxR1=Math.floor(Math.random()*6);idxR2=Math.floor(Math.random()*6);cubesRow1[idxR1].classList.add('active');cubesRow2[idxR2].classList.add('active');playBeep(320+((idxR1+idxR2)%6)*55,0.04);}else{cubesSingle.forEach(c=>c.classList.remove('active','winner','kush'));let n;do{n=Math.floor(Math.random()*6);}while(n===idxSingle);idxSingle=n;cubesSingle[idxSingle].classList.add('active');playBeep(320+idxSingle*55,0.04);}}
+function startGame(){if(isRunning)return;isRunning=true;hidePhrase();resultText.textContent='Бежит! Щёлкните пальцами для СТОП';tickAnimation();intervalId=setInterval(tickAnimation,110);}
+function stopGame(){if(!isRunning)return;isRunning=false;clearInterval(intervalId);if(currentTab==='nardy'){cubesRow1.forEach(c=>c.classList.remove('active','winner','kush'));cubesRow2.forEach(c=>c.classList.remove('active','winner','kush'));idxR1=Math.floor(Math.random()*6);idxR2=Math.floor(Math.random()*6);const v1=idxR1+1,v2=idxR2+1,k=v1===v2;cubesRow1[idxR1].classList.add(k?'kush':'winner');cubesRow2[idxR2].classList.add(k?'kush':'winner');if(k){playBeep(920,0.25);resultText.textContent='КУШ! Выпало '+v1+' и '+v2+'!';showPhrase(KUSH_PHRASE,true);}else{playBeep(780,0.18);resultText.textContent='Выпало: '+v1+' и '+v2+' (сумма '+(v1+v2)+')';showPhrase(getRandomPhrase(),false);}}else{cubesSingle.forEach(c=>c.classList.remove('active','winner','kush'));if(idxSingle>=0){cubesSingle[idxSingle].classList.add('winner');playBeep(780,0.18);resultText.textContent='Выпал кубик: '+(idxSingle+1)+'!';showPhrase(getRandomPhrase(),false);}}}
 btnStart.addEventListener('click',startGame);btnStop.addEventListener('click',stopGame);
 let micActive=false,micStream=null,lastTriggerTime=0;
-btnMic.addEventListener('click',async()=>{
-if(micActive){
-micActive=false;if(micStream)micStream.getTracks().forEach(t=>t.stop());
-micStatus.textContent='Микрофон выключен';micDot.classList.remove('listening');meterBar.style.width='0%';
-btnMic.textContent='🎤 Включить реакцию на щелчок';return;
-}
-try{
-micStream=await navigator.mediaDevices.getUserMedia({audio:true});
-if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-if(audioCtx.state==='suspended')audioCtx.resume();
-const source=audioCtx.createMediaStreamSource(micStream),analyser=audioCtx.createAnalyser();
-analyser.fftSize=256;source.connect(analyser);const dataArray=new Uint8Array(analyser.frequencyBinCount);
-micActive=true;micStatus.textContent='Слушаю щелчок пальцев...';micDot.classList.add('listening');
-btnMic.textContent='🟢 Микрофон активен (щёлкните!)';
-function checkSound(){
-if(!micActive)return;analyser.getByteTimeDomainData(dataArray);
-let maxPeak=0;for(let i=0;i<dataArray.length;i++){const val=Math.abs(dataArray[i]-128);if(val>maxPeak)maxPeak=val;}
-const percent=Math.min(100,Math.round((maxPeak/128)*100));meterBar.style.width=percent+'%';
-const now=Date.now();
-if(maxPeak>38&&(now-lastTriggerTime>650)){
-lastTriggerTime=now;heardText.textContent='Уловлен резкий звук (пик: '+percent+'%)';
-if(!isRunning)startGame();else stopGame();
-}
-requestAnimationFrame(checkSound);
-}
-checkSound();
-}catch(err){
-micStatus.textContent='Разрешите доступ к микрофону в настройках';
-heardText.textContent='Настройки телефона -> Приложения -> Dice Runner -> Разрешения';
-}
-});
+btnMic.addEventListener('click',async()=>{if(micActive){micActive=false;if(micStream)micStream.getTracks().forEach(t=>t.stop());micStatus.textContent='Микрофон выключен';micDot.classList.remove('listening');meterBar.style.width='0%';btnMic.textContent='🎤 Включить реакцию на щелчок';return;}try{micStream=await navigator.mediaDevices.getUserMedia({audio:true});if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const s=audioCtx.createMediaStreamSource(micStream),a=audioCtx.createAnalyser();a.fftSize=256;s.connect(a);const d=new Uint8Array(a.frequencyBinCount);micActive=true;micStatus.textContent='Слушаю щелчок пальцев...';micDot.classList.add('listening');btnMic.textContent='🟢 Микрофон активен (щёлкните!)';function chk(){if(!micActive)return;a.getByteTimeDomainData(d);let m=0;for(let i=0;i<d.length;i++){const v=Math.abs(d[i]-128);if(v>m)m=v;}const p=Math.min(100,Math.round((m/128)*100));meterBar.style.width=p+'%';const now=Date.now();if(m>38&&(now-lastTriggerTime>650)){lastTriggerTime=now;heardText.textContent='Уловлен резкий звук (пик: '+p+'%)';if(!isRunning)startGame();else stopGame();}requestAnimationFrame(chk);}chk();}catch(e){micStatus.textContent='Разрешите доступ к микрофону в настройках';heardText.textContent='Настройки телефона -> Приложения -> Кубик - Нарды -> Разрешения';}});
 </script>
 </body>
 </html>
