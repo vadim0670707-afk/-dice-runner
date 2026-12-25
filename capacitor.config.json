@@ -1,0 +1,14 @@
+{
+  "appId": "com.author.dicerunner",
+  "appName": "Dice Runner",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1000
+    }
+  }
+}
