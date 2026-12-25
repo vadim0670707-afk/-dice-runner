@@ -45,7 +45,6 @@ jobs:
                   img.resize(size, Image.Resampling.LANCZOS).save(target)
               for xml in glob.glob("android/app/src/main/res/mipmap-anydpi-v26/ic_launcher*.xml"):
                   os.remove(xml)
-              print("Icons updated from:", src)
           '
 
       - name: Add Microphone permission to AndroidManifest
@@ -63,14 +62,24 @@ jobs:
           ./gradlew assembleDebug
           ./gradlew bundleRelease
 
+      - name: Sign Release AAB for Google Play
+        if: env.KEYSTORE_BASE64 != ''
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
+          AAB_FILE=$(find android/app/build/outputs/bundle/release -name "*.aab" | head -n 1)
+          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 -keystore release.keystore -storepass Vadim2026! -keypass Vadim2026! "$AAB_FILE" dicerunner
+          cp "$AAB_FILE" app-release-signed.aab
+
       - name: Upload Android APK (for testing on phone)
         uses: actions/upload-artifact@v4
         with:
           name: DiceRunner-Debug-APK
           path: android/app/build/outputs/apk/debug/*.apk
 
-      - name: Upload Android AAB (for Google Play)
+      - name: Upload Signed AAB (for Google Play)
         uses: actions/upload-artifact@v4
         with:
-          name: DiceRunner-GooglePlay-AAB
-          path: android/app/build/outputs/bundle/release/*.aab
+          name: Kubik-Nardy-Signed-GooglePlay-AAB
+          path: app-release-signed.aab
