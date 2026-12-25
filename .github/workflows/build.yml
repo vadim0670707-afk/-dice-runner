@@ -30,6 +30,13 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Generate Android App Icons
+        run: |
+          if [ -f "assets/icon.png" ]; then
+            npm install @capacitor/assets --no-save
+            npx capacitor-assets generate --android
+          fi
+
       - name: Add Microphone permission to AndroidManifest
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
