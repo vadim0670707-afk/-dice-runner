@@ -2,7 +2,8 @@ name: Build Android App (Dice Runner)
 
 on:
   push:
-    branches: [ main, master ]
+    branches:
+      - '**'
   workflow_dispatch:
 
 jobs:
@@ -30,12 +31,22 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
-      - name: Generate Android App Icons
+      - name: Replace Android App Icons
         run: |
-          mkdir -p assets
-          convert "Без символов.jpeg" -resize 1024x1024! assets/icon.png
-          npm install @capacitor/assets --no-save
-          npx capacitor-assets generate --android
+          pip install pillow --quiet
+          python3 -c '
+          import os, glob
+          from PIL import Image
+          src = next((f for f in os.listdir(".") if f.lower().endswith((".jpg", ".jpeg", ".png"))), None)
+          if src:
+              img = Image.open(src).convert("RGBA")
+              for target in glob.glob("android/app/src/main/res/mipmap-*/ic_launcher*.png"):
+                  size = Image.open(target).size
+                  img.resize(size, Image.Resampling.LANCZOS).save(target)
+              for xml in glob.glob("android/app/src/main/res/mipmap-anydpi-v26/ic_launcher*.xml"):
+                  os.remove(xml)
+              print("Icons updated from:", src)
+          '
 
       - name: Add Microphone permission to AndroidManifest
         run: |
