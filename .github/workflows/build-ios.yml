@@ -18,17 +18,27 @@ jobs:
         with:
           node-version: 20
 
-      - name: Установка зависимостей и добавление iOS
+      - name: Установка зависимостей и сборка веб-части
         run: |
           npm install
-          npm install @capacitor/ios
+          npm run build || true
+
+      - name: Добавление платформы iOS
+        run: |
+          CAP_VER=$(node -p "require('./package.json').dependencies['@capacitor/core'].replace('^','').replace('~','')")
+          npm install @capacitor/ios@$CAP_VER
           npx cap add ios || true
           npx cap sync ios
 
-      - name: Сборка проекта без подписи (для AltStore/Sideloadly)
+      - name: Установка Pods и сборка без подписи
         run: |
           cd ios/App
-          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+          if [ -f "Podfile" ]; then
+            pod install
+            xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+          else
+            xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+          fi
 
       - name: Упаковка в IPA
         run: |
