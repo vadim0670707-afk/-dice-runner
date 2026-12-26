@@ -1,0 +1,43 @@
+name: Сборка iOS-приложения (IPA)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+
+    steps:
+      - name: Скачивание кода
+        uses: actions/checkout@v4
+
+      - name: Установка Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Установка зависимостей и добавление iOS
+        run: |
+          npm install
+          npm install @capacitor/ios
+          npx cap add ios || true
+          npx cap sync ios
+
+      - name: Сборка проекта без подписи (для AltStore/Sideloadly)
+        run: |
+          cd ios/App
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+
+      - name: Упаковка в IPA
+        run: |
+          mkdir -p Payload
+          cp -r ios/App/build/Release-iphoneos/App.app Payload/
+          zip -r DiceRunner-iOS.ipa Payload
+
+      - name: Загрузка готового IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: DiceRunner-IPA
+          path: DiceRunner-iOS.ipa
